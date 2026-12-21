@@ -1,0 +1,57 @@
+[
+  {"id": "premier-pas", "titre": "Premier pas", "difficulte": 1,
+   "astuce": "Visez le centre de la bille, puissance moyenne.",
+   "blanche": {"x": 1654, "y": 562},
+   "billes": [{"n": 1, "x": 2200, "y": 1000}],
+   "objectif": {"type": "empocher", "bille": 1, "poche": 5},
+   "solution": {"angle": 0.530868, "puissance": 0.90, "effetX": 0.0, "effetY": 0.7}},
+
+  {"id": "coupe-fine", "titre": "Coupe fine", "difficulte": 2,
+   "astuce": "Touchez la bille sur son côté gauche : elle part vers la droite.",
+   "blanche": {"x": 1200, "y": 200},
+   "billes": [{"n": 3, "x": 2300, "y": 150}],
+   "objectif": {"type": "empocher", "bille": 3, "poche": 2},
+   "solution": {"angle": -0.045423, "puissance": 0.30, "effetX": 0.0, "effetY": 0.0}},
+
+  {"id": "poche-du-milieu", "titre": "Poche du milieu", "difficulte": 2,
+   "astuce": "La poche du milieu est étroite : jouez doucement.",
+   "blanche": {"x": 1000, "y": 900},
+   "billes": [{"n": 5, "x": 1270, "y": 180}],
+   "objectif": {"type": "empocher", "bille": 5, "poche": 1},
+   "solution": {"angle": -1.421465, "puissance": 0.75, "effetX": 0.0, "effetY": 0.7}},
+
+  {"id": "combinaison", "titre": "Combinaison", "difficulte": 3,
+   "astuce": "La 2 sert de relais : c'est elle qui pousse la 9.",
+   "blanche": {"x": 850, "y": 520},
+   "billes": [{"n": 2, "x": 475, "y": 851}, {"n": 9, "x": 250, "y": 1050}],
+   "objectif": {"type": "empocher", "bille": 9, "poche": 3},
+   "solution": {"angle": 2.319302, "puissance": 0.75, "effetX": 0.0, "effetY": -0.7}},
+
+  {"id": "par-la-bande", "titre": "Par la bande", "difficulte": 4,
+   "astuce": "Imaginez la poche reflétée de l'autre côté de la bande du haut.",
+   "blanche": {"x": 498, "y": 865},
+   "billes": [{"n": 7, "x": 700, "y": 300}, {"n": 10, "x": 1270, "y": 1000}],
+   "objectif": {"type": "empocher", "bille": 7, "poche": 4},
+   "solution": {"angle": -1.415932, "puissance": 0.45, "effetX": 0.0, "effetY": 0.0}},
+
+  {"id": "train", "titre": "Le petit train", "difficulte": 3,
+   "astuce": "Frappez fort avec de l'effet haut : la première bille suit la seconde.",
+   "blanche": {"x": 2100, "y": 830},
+   "billes": [{"n": 12, "x": 2380, "y": 1110}, {"n": 4, "x": 2470, "y": 1200}],
+   "objectif": {"type": "nombre", "min": 2},
+   "solution": {"angle": 0.599695, "puissance": 0.45, "effetX": 0.0, "effetY": -0.7}},
+
+  {"id": "deux-poches", "titre": "Deux poches", "difficulte": 4,
+   "astuce": "Une bille au coin, l'autre au milieu : trouvez l'angle qui sert les deux.",
+   "blanche": {"x": 1270, "y": 635},
+   "billes": [{"n": 6, "x": 1270, "y": 1180}, {"n": 11, "x": 2420, "y": 1150}],
+   "objectif": {"type": "nombre", "min": 2},
+   "solution": {"angle": 1.510757, "puissance": 1.00, "effetX": 0.0, "effetY": 0.7}},
+
+  {"id": "table-rase", "titre": "Table rase", "difficulte": 5,
+   "astuce": "Une bille en haut, une en bas : la blanche doit ricocher de l'une à l'autre.",
+   "blanche": {"x": 2200, "y": 400},
+   "billes": [{"n": 8, "x": 2440, "y": 120}, {"n": 13, "x": 2480, "y": 1150}],
+   "objectif": {"type": "toutes"},
+   "solution": {"angle": -1.071610, "puissance": 1.00, "effetX": 0.6, "effetY": 0.0}}
+]

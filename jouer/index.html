@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jball-poll — jouer</title>
+<meta name="description" content="Jball-poll by shun-and-co : billard 8-ball, 9 Ball, Trickshot et entraînement, dans le navigateur.">
+<meta name="theme-color" content="#0d1622">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jball-poll">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="jball-shell.css">
+</head>
+<body>
+<canvas id="game" aria-label="Jball-poll : table de billard"></canvas>
+<div id="splash" role="status">
+  <img src="icon.svg" alt="" width="96" height="96">
+  <div class="brand"><b>JBALL</b><span>-POLL</span></div>
+  <div class="bar"><i></i></div>
+  <p id="splash-msg">Chargement du jeu…</p>
+</div>
+<div id="safe" aria-hidden="true"></div>
+<noscript>Jball-poll a besoin de JavaScript pour fonctionner.</noscript>
+<script src="jball-gfx.js"></script>
+<script src="jball-shell.js"></script>
+<script>
+  JB.boot('0.9.1');
+</script>
+</body>
+</html>

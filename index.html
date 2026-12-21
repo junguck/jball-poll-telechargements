@@ -90,7 +90,7 @@
   .gallery figcaption { color: var(--mute); font-size: 14px; margin-top: 8px; }
 
   .download { text-align: center; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; margin-top: 30px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; text-align: left; margin-top: 30px; }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
   .card.main { border-color: var(--gold-d); box-shadow: 0 0 0 1px rgba(232, 182, 74, .25), 0 20px 50px rgba(0, 0, 0, .4); }
@@ -218,6 +218,11 @@
         <p>Jeu tactile complet, en ligne avec le même compte que sur PC. Autorisez l'installation depuis votre navigateur, puis ouvrez le fichier.</p>
         <a class="btn ghost" id="dlApk" href="https://github.com/junguck/jball-poll-telechargements/releases/latest/download/jball-poll.apk">Télécharger (.apk)</a>
       </div>
+      <div class="card">
+        <h3>iPhone · iPad · navigateur</h3><div class="tag">Safari, Chrome, Edge · rien à installer</div>
+        <p>Le même jeu, dans le navigateur. Sur iPhone : ouvrez-le dans Safari, puis Partager → « Sur l'écran d'accueil » pour le plein écran.</p>
+        <a class="btn ghost" id="playWeb" href="jouer/">Jouer maintenant</a>
+      </div>
     </div>
     <p class="meta" id="checksum" style="margin-top:22px"></p>
   </div>
@@ -232,6 +237,8 @@
       <p>Pas pour l'instant. Les parties avec mise ne sont pas ouvertes : elles ne le seront qu'une fois toutes les autorisations légales obtenues, et seulement pour les joueurs majeurs, dans les pays où c'est permis.</p></details>
     <details><summary>Windows affiche un avertissement au lancement</summary>
       <p>Windows SmartScreen peut prévenir qu'une application est peu connue. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Ne téléchargez le jeu que depuis ce site.</p></details>
+    <details><summary>Et sur iPhone ?</summary>
+      <p>Ouvrez « Jouer maintenant » dans Safari, puis touchez Partager et « Sur l'écran d'accueil » : le jeu s'ouvre alors en plein écran, comme une application, et reste jouable hors connexion contre l'ordinateur. Le compte en ligne est le même que sur PC et Android.</p></details>
     <details><summary>Android bloque l'installation</summary>
       <p>Le jeu n'est pas encore sur Google Play : Android demande d'autoriser l'installation depuis votre navigateur (« Sources inconnues »). Ne téléchargez l'APK que depuis ce site ; il ne demande que l'accès à internet et aux vibrations.</p></details>
     <details><summary>Faut-il une connexion internet ?</summary>
