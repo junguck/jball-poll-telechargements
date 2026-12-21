@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jball-poll — billard 8-ball et 9 Ball · by shun-and-co</title>
+<meta name="description" content="Jball-poll : billard américain 8-ball, 9 Ball, Trickshot et Entraînement. Jouez contre l'ordinateur, à deux, ou en ligne avec classement Elo. Téléchargement gratuit pour Windows.">
+<meta property="og:title" content="Jball-poll — billard 8-ball et 9 Ball">
+<meta property="og:description" content="Billard américain gratuit : 8-ball, 9 Ball, Trickshot, en ligne avec classement Elo.">
+<meta property="og:image" content="img/jeu.png">
+<link rel="icon" href="img/jball-poll.ico">
+<style>
+  :root {
+    --ink: #0d1622; --ink2: #05090f; --panel: #142130; --edge: #2e465c; --line: #22364a;
+    --text: #eaf2f8; --dim: #96a8ba; --mute: #6b7d90;
+    --jade: #19c3a0; --jade-d: #0a7660; --gold: #e8b64a; --gold-d: #966a1a; --cloth: #13795b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--ink2); }
+  a { color: var(--jade); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(5, 9, 15, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 26px; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: 1px; font-size: 19px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo b { color: var(--gold); }
+  .logo .ball { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #333 13% 100%);
+                display: grid; place-items: center; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; }
+  nav .links a { color: var(--dim); text-decoration: none; font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 17px;
+         text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.gold { background: linear-gradient(#f0c564, #b8862a); color: #1a1206; box-shadow: 0 10px 30px rgba(232, 182, 74, .25); }
+  .btn.ghost { border-color: var(--edge); color: var(--text); background: rgba(20, 33, 48, .6); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+  .btn svg { width: 20px; height: 20px; }
+
+  header.hero { position: relative; overflow: hidden; padding: 80px 0 60px;
+                background: radial-gradient(1200px 600px at 75% 10%, rgba(25, 195, 160, .16), transparent 60%),
+                            radial-gradient(800px 500px at 10% 90%, rgba(232, 182, 74, .10), transparent 60%),
+                            linear-gradient(180deg, var(--ink), var(--ink2)); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .eyebrow { color: var(--jade); font-weight: 700; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; margin: 12px 0 18px; letter-spacing: -1px; }
+  h1 span { color: var(--gold); }
+  .lead { font-size: 19px; color: var(--dim); max-width: 520px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .meta { color: var(--mute); font-size: 14px; margin-top: 14px; }
+  .shot { border-radius: 16px; border: 1px solid var(--edge); box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 8px rgba(20, 33, 48, .5);
+          transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+  @media (max-width: 900px) { .shot { transform: none; } }
+
+  section { padding: 80px 0; }
+  section.alt { background: linear-gradient(180deg, #08101a, var(--ink2)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; letter-spacing: -.5px; }
+  .sub { color: var(--dim); margin: 0 0 40px; max-width: 640px; font-size: 18px; }
+
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .modes { grid-template-columns: 1fr; } }
+  .mode { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .mode .b { width: 54px; height: 54px; border-radius: 50%; margin-bottom: 14px; display: grid; place-items: center; font-weight: 800;
+             box-shadow: inset -6px -8px 14px rgba(0, 0, 0, .45), inset 4px 4px 10px rgba(255, 255, 255, .25); }
+  .mode .b i { font-style: normal; background: #fff; color: #111; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 14px; }
+  .mode h3 { margin: 0 0 6px; font-size: 19px; }
+  .mode p { margin: 0; color: var(--dim); font-size: 15px; }
+
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+  .split.rev { grid-template-columns: 1fr 1.1fr; }
+  .split.rev > :first-child { order: 2; }
+  @media (max-width: 900px) { .split, .split.rev { grid-template-columns: 1fr; } .split.rev > :first-child { order: 0; } }
+  .split img { border-radius: 14px; border: 1px solid var(--edge); box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { padding: 8px 0 8px 34px; position: relative; color: var(--dim); }
+  ul.checks li b { color: var(--text); }
+  ul.checks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 20px; height: 20px; border-radius: 50%;
+                         background: var(--jade-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } }
+  .gallery figure { margin: 0; }
+  .gallery img { border-radius: 12px; border: 1px solid var(--edge); }
+  .gallery figcaption { color: var(--mute); font-size: 14px; margin-top: 8px; }
+
+  .download { text-align: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; margin-top: 30px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
+  .card.main { border-color: var(--gold-d); box-shadow: 0 0 0 1px rgba(232, 182, 74, .25), 0 20px 50px rgba(0, 0, 0, .4); }
+  .card h3 { margin: 0 0 4px; font-size: 21px; }
+  .card .tag { color: var(--mute); font-size: 14px; margin-bottom: 14px; }
+  .card p { color: var(--dim); margin: 0 0 20px; font-size: 15px; flex: 1; }
+  .card .soon { color: var(--mute); font-weight: 600; }
+
+  .faq { max-width: 780px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  details p { color: var(--dim); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  .adult { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--mute); font-weight: 800; font-size: 12px; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="ball"></span>JBALL<b>·</b>POLL</a>
+    <div class="links"><a href="#modes">Modes</a><a href="#en-ligne">En ligne</a><a href="#apercu">Aperçu</a><a href="#faq">Questions</a></div>
+    <a class="btn gold small" href="#telecharger">Télécharger</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Billard américain · by shun-and-co</div>
+      <h1>Visez. Dosez.<br><span>Empochez.</span></h1>
+      <p class="lead">Jball-poll, c'est le billard 8-ball et 9 Ball vu de dessus, avec une vraie physique : effets, rebonds, coulés et rétros.
+        Contre l'ordinateur, à deux sur le même écran ou en ligne contre de vrais joueurs.</p>
+      <div class="cta">
+        <a class="btn gold" id="dlHero" href="https://github.com/junguck/jball-poll-telechargements/releases/latest/download/Jball-poll-windows.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+          Télécharger pour Windows</a>
+        <a class="btn ghost" href="#modes">Découvrir le jeu</a>
+      </div>
+      <div class="meta"><span class="ver">Version 0.9.0</span> · Gratuit · Windows 10 et 11 · aucune installation de Java nécessaire</div>
+    </div>
+    <img class="shot" src="img/jeu.png" alt="Une partie de 9 Ball dans Jball-poll : la queue vise le triangle de billes" width="1280" height="720">
+  </div>
+</header>
+
+<section id="modes">
+  <div class="wrap">
+    <h2>Quatre façons de jouer</h2>
+    <p class="sub">Des règles claires, une table qui réagit comme une vraie, et un ordinateur à trois niveaux pour progresser.</p>
+    <div class="modes">
+      <div class="mode"><div class="b" style="background:#151515"><i>8</i></div><h3>8-ball</h3>
+        <p>Pleines ou rayées, puis la noire, annoncée dans sa poche. Le grand classique.</p></div>
+      <div class="mode"><div class="b" style="background:#e8b64a"><i>9</i></div><h3>9 Ball</h3>
+        <p>Touchez toujours la plus petite bille d'abord. La 9 empochée, et c'est gagné.</p></div>
+      <div class="mode"><div class="b" style="background:#d2463e"><i>★</i></div><h3>Trickshot</h3>
+        <p>Huit défis de coups spectaculaires, et un atelier pour inventer les vôtres.</p></div>
+      <div class="mode"><div class="b" style="background:#1f6fd1"><i>∞</i></div><h3>Entraînement</h3>
+        <p>Table libre, sans pression : répétez vos casses, vos effets et vos placements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="en-ligne">
+  <div class="wrap split">
+    <div>
+      <h2>En ligne, à armes égales</h2>
+      <p class="sub">Créez un compte gratuit et affrontez de vrais joueurs. Le serveur arbitre chaque coup : personne ne peut tricher.</p>
+      <ul class="checks">
+        <li><b>Classement Elo</b> : chaque victoire contre plus fort rapporte davantage.</li>
+        <li><b>Arbitrage par le serveur</b> : il rejoue chaque coup avec le même moteur physique que votre jeu.</li>
+        <li><b>Chrono par coup</b> et <b>reconnexion</b> : une coupure ? Vous avez 60 secondes pour revenir.</li>
+        <li><b>Historique</b> de vos parties et statistiques détaillées.</li>
+      </ul>
+    </div>
+    <img src="img/en-ligne.png" alt="L'écran En ligne : profil, choix du mode, classement des joueurs" loading="lazy" width="1280" height="720">
+  </div>
+</section>
+
+<section>
+  <div class="wrap split rev">
+    <div>
+      <h2>Votre profil, vos progrès</h2>
+      <p class="sub">Gagnez de l'expérience à chaque partie, montez de niveau et débloquez queues et tapis.</p>
+      <ul class="checks">
+        <li><b>14 succès</b> à décrocher, du premier empochage à la série parfaite.</li>
+        <li><b>Collection</b> de 6 queues et 6 tapis, gagnés en jouant : <b>rien n'est à acheter</b>.</li>
+        <li><b>Tutoriel interactif</b> pour apprendre à viser, doser et donner de l'effet.</li>
+      </ul>
+    </div>
+    <img src="img/profil.png" alt="Le profil du joueur : niveau, expérience et statistiques" loading="lazy" width="1280" height="720">
+  </div>
+</section>
+
+<section class="alt" id="apercu">
+  <div class="wrap">
+    <h2>Aperçu</h2>
+    <p class="sub">Captures d'écran du jeu.</p>
+    <div class="gallery">
+      <figure><img src="img/accueil.png" alt="Écran d'accueil de Jball-poll" loading="lazy" width="1280" height="720"><figcaption>L'accueil</figcaption></figure>
+      <figure><img src="img/trickshot.png" alt="Liste des défis Trickshot" loading="lazy" width="1280" height="720"><figcaption>Les défis Trickshot</figcaption></figure>
+      <figure><img src="img/jeu.png" alt="Partie de 9 Ball contre l'ordinateur" loading="lazy" width="1280" height="720"><figcaption>9 Ball contre l'ordinateur</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="telecharger">
+  <div class="wrap">
+    <h2>Télécharger Jball-poll</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Gratuit. Décompressez, lancez, jouez.</p>
+    <div class="cards">
+      <div class="card main">
+        <h3>Windows</h3><div class="tag">Windows 10 et 11 · 64 bits · <span id="zipSize">≈ 22 Mo</span></div>
+        <p>Application complète, Java inclus. Décompressez le dossier puis lancez <b>Jball-poll.exe</b>.</p>
+        <a class="btn gold" id="dlWin" href="https://github.com/junguck/jball-poll-telechargements/releases/latest/download/Jball-poll-windows.zip">Télécharger (.zip)</a>
+      </div>
+      <div class="card">
+        <h3>Linux · macOS · autres</h3><div class="tag">Java 17 ou plus récent · <span id="jarSize">≈ 0,2 Mo</span></div>
+        <p>Le jeu en un seul fichier. Lancez-le avec <code>java -jar jball-poll.jar</code>.</p>
+        <a class="btn ghost" id="dlJar" href="https://github.com/junguck/jball-poll-telechargements/releases/latest/download/jball-poll.jar">Télécharger (.jar)</a>
+      </div>
+      <div class="card">
+        <h3>Android</h3><div class="tag">Android 8 ou plus récent · <span id="apkSize">≈ 1,5 Mo</span></div>
+        <p>Jeu tactile complet, en ligne avec le même compte que sur PC. Autorisez l'installation depuis votre navigateur, puis ouvrez le fichier.</p>
+        <a class="btn ghost" id="dlApk" href="https://github.com/junguck/jball-poll-telechargements/releases/latest/download/jball-poll.apk">Télécharger (.apk)</a>
+      </div>
+    </div>
+    <p class="meta" id="checksum" style="margin-top:22px"></p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>Le jeu est-il gratuit ?</summary>
+      <p>Oui. Le jeu, les modes, le jeu en ligne et toute la collection sont gratuits. Il n'y a ni boutique ni monnaie virtuelle : tout se débloque en jouant.</p></details>
+    <details><summary>Peut-on jouer de l'argent ?</summary>
+      <p>Pas pour l'instant. Les parties avec mise ne sont pas ouvertes : elles ne le seront qu'une fois toutes les autorisations légales obtenues, et seulement pour les joueurs majeurs, dans les pays où c'est permis.</p></details>
+    <details><summary>Windows affiche un avertissement au lancement</summary>
+      <p>Windows SmartScreen peut prévenir qu'une application est peu connue. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Ne téléchargez le jeu que depuis ce site.</p></details>
+    <details><summary>Android bloque l'installation</summary>
+      <p>Le jeu n'est pas encore sur Google Play : Android demande d'autoriser l'installation depuis votre navigateur (« Sources inconnues »). Ne téléchargez l'APK que depuis ce site ; il ne demande que l'accès à internet et aux vibrations.</p></details>
+    <details><summary>Faut-il une connexion internet ?</summary>
+      <p>Non pour jouer contre l'ordinateur, à deux, en Trickshot ou en entraînement. Oui pour le jeu en ligne.</p></details>
+    <details><summary>Mes données sont-elles en sécurité ?</summary>
+      <p>Votre mot de passe n'est jamais stocké en clair (il est haché avec Argon2id), et le serveur ne demande que le strict nécessaire : un pseudo et un e-mail ou un numéro de téléphone.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="adult">18+</span>Jeu en ligne réservé aux personnes majeures. © <span id="year">2026</span> shun-and-co · Jball-poll</div>
+    <div><a href="#telecharger">Télécharger</a> · <a href="#faq">Questions</a></div>
+  </div>
+</footer>
+
+<script>
+  // tailles et version réelles, écrites par release.sh dans downloads/manifest.json (facultatif)
+  document.getElementById("year").textContent = new Date().getFullYear();
+  fetch("downloads/manifest.json").then(r => r.ok ? r.json() : null).then(m => {
+    if (!m) return;
+    const mo = b => (b / 1048576).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + " Mo";
+    if (m.zip) document.getElementById("zipSize").textContent = mo(m.zip.size);
+    if (m.jar) document.getElementById("jarSize").textContent = mo(m.jar.size);
+    if (m.apk) document.getElementById("apkSize").textContent = mo(m.apk.size);
+    if (m.version) document.querySelectorAll(".ver").forEach(e => e.textContent = "Version " + m.version);
+    if (m.zip && m.zip.sha256) document.getElementById("checksum").textContent = "SHA-256 du .zip : " + m.zip.sha256;
+  }).catch(() => {});
+</script>
+</body>
+</html>
